@@ -38,7 +38,7 @@ class GuzzleClientFactory
 	}
 
 	/**
-	 * @param array<string,mixed> $config
+	 * @param array<string,mixed> $config Options overriding default ones
 	 */
 	public function create(array $config = []): \GuzzleHttp\Client
 	{
@@ -46,7 +46,7 @@ class GuzzleClientFactory
 			$config['handler'] = $this->createDefaultHandlerStack();
 		}
 
-		$config = array_merge($config, $this->config);
+		$config = array_merge($this->config, $config);
 
 		return new \GuzzleHttp\Client($config);
 	}
