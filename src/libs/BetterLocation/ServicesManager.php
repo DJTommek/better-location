@@ -38,6 +38,7 @@ use App\BetterLocation\Service\FirmyCzService;
 use App\BetterLocation\Service\FoursquareService;
 use App\BetterLocation\Service\GeocachingService;
 use App\BetterLocation\Service\GeohashService;
+use App\BetterLocation\Service\GlobalResonatorService;
 use App\BetterLocation\Service\GlympseService;
 use App\BetterLocation\Service\GoogleEarthService;
 use App\BetterLocation\Service\GoogleMapsService;
@@ -184,6 +185,7 @@ class ServicesManager
 		$services[] = ZanikleObceCzService::class;
 		$services[] = ZniceneKostelyCzService::class;
 		$services[] = SumavaCzService::class;
+		$services[] = GlobalResonatorService::class;
 		$services[] = FevGamesService::class;
 		$services[] = EStudankyEuService::class;
 		$services[] = HradyCzService::class;
