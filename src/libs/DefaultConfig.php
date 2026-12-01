@@ -245,6 +245,13 @@ class DefaultConfig
 	const GUZZLE_OPTION_DEFAULT_TIMEOUT = 5;
 
 	/**
+	 * Maximum timeout of request (read and general timeout) for Global Resonator, because that website is very slow.
+	 *
+	 * @var positive-int In seconds
+	 */
+	const GLOBAL_RESONATOR_TIMEOUT = 20;
+
+	/**
 	 * Proxy for Guzzle HTTP Client. Leave null for no proxy.
 	 * Due to technical limitation, GUZZLE_OPTION_DEFAULT_PROXY must be set to false to use this option, see
 	 * https://github.com/guzzle/guzzle/issues/1484#issuecomment-2252320572 for more related discussion.

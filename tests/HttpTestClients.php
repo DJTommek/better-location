@@ -9,10 +9,10 @@ use App\Http\Guzzle\Middlewares\AlwaysRedirectMiddleware;
 use App\Http\Guzzle\Middlewares\TruncateResponseBodyMiddleware;
 use App\Utils\Requestor;
 use GuzzleHttp\Handler\MockHandler;
-use GuzzleHttp\Handler\StreamHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Middleware;
 use GuzzleHttp\Promise\PromiseInterface;
+use GuzzleHttp\RequestOptions;
 use Nette\Caching\Storages\DevNullStorage;
 use Nette\IOException;
 use Nette\Utils\FileSystem;
@@ -83,6 +83,9 @@ final readonly class HttpTestClients
 
 		$this->realHttpClient = $guzzleClientFactory->create([
 			'handler' => $realHandlerStack,
+			// Some of tested websites are very slow
+			RequestOptions::TIMEOUT => Config::GLOBAL_RESONATOR_TIMEOUT,
+			RequestOptions::READ_TIMEOUT => Config::GLOBAL_RESONATOR_TIMEOUT,
 		]);
 
 		$this->realRequestor = new Requestor($this->realHttpClient, $cache);

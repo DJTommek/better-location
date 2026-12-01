@@ -6,6 +6,7 @@ use App\Config;
 use App\Database;
 use App\Logger\CustomTelegramLogger;
 use App\TelegramCustomWrapper\Events\EventFactory as TelegramEventFactory;
+use GuzzleHttp\RequestOptions;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 
 use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
@@ -213,6 +214,18 @@ return static function (ContainerConfigurator $container): void {
 	$services->set(\App\Factory\HttpClientFactory::class);
 	$services->set(\Psr\Http\Client\ClientInterface::class)
 		->factory([service(\App\Factory\HttpClientFactory::class), 'create']);
+
+	// Global Resonator website is very slow, so it has dedicated HTTP client with higher timeout
+	$services->set('http_client.global_resonator', \Psr\Http\Client\ClientInterface::class)
+		->factory([service(\App\Factory\GuzzleClientFactory::class), 'create'])
+		->args([[
+			RequestOptions::TIMEOUT => Config::GLOBAL_RESONATOR_TIMEOUT,
+			RequestOptions::READ_TIMEOUT => Config::GLOBAL_RESONATOR_TIMEOUT,
+		]]);
+	$services->set('requestor.global_resonator', \App\Utils\Requestor::class)
+		->arg('$httpClient', service('http_client.global_resonator'));
+	$services->get(\App\BetterLocation\Service\GlobalResonatorService::class)
+		->arg('$requestor', service('requestor.global_resonator'));
 
 	// PSR-16 Cache (default is Nette cache via custom PSR 16 adapter)
 	$services->set(\App\Cache\NetteCachePsr16::class);
