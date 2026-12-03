@@ -170,7 +170,12 @@ final class MapyCzService extends AbstractService implements ShareCollectionLink
 		// p=1 disable right panel (can't be opened) and disable bottom left panorama view screenshot
 		// p=2 show right panel and (can't be hidden) and disable bottom left panorama view screenshot
 		// p=3 disable right panel (can't be opened) and enable bottom left panorama view screenshot
-		return 'https://en.mapy.cz/screenshoter?url=' . urlencode(self::getShareLink($coordinates->getLat(), $coordinates->getLon()) . '&p=3&l=0');
+		$mapUrl = sprintf(
+			'https://mapy.com/en/zakladni?y=%1$F&x=%2$f&source=coor&id=%2$f%%2C%1$F&p=3&l=0',
+			$coordinates->getLat(),
+			$coordinates->getLon(),
+		);
+		return 'https://mapy.com/screenshoter?url=' . urlencode($mapUrl);
 	}
 
 	#[\Override]
