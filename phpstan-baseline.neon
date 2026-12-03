@@ -271,12 +271,6 @@ parameters:
 			path: src/libs/BetterLocation/Service/NeshanOrgService.php
 
 		-
-			message: '#^Method App\\BetterLocation\\Service\\NianticLightshipService\:\:getLink\(\) never returns null so it can be removed from the return type\.$#'
-			identifier: return.unusedType
-			count: 1
-			path: src/libs/BetterLocation/Service/NianticLightshipService.php
-
-		-
 			message: '#^Method App\\BetterLocation\\Service\\OpenLocationCodeService\:\:getLink\(\) never returns null so it can be removed from the return type\.$#'
 			identifier: return.unusedType
 			count: 1

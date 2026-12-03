@@ -3,13 +3,14 @@
 namespace App\BetterLocation\Service;
 
 use App\BetterLocation\BetterLocation;
-use App\BetterLocation\Service\Exceptions\NotSupportedException;
 use App\Ingress\PortalProvider;
 use App\Utils\Ingress;
-use DJTommek\Coordinates\Coordinates;
 use DJTommek\Coordinates\CoordinatesImmutable;
 use DJTommek\Coordinates\CoordinatesInterface;
 
+/**
+ * Lightship geospatial browser links are not working anymore (2026), so they are only parsed, not generated.
+ */
 final class NianticLightshipService extends AbstractService
 {
 	const int ID = 62;
@@ -24,17 +25,6 @@ final class NianticLightshipService extends AbstractService
 	public function __construct(
 		private readonly PortalProvider $ingressClient,
 	) {
-	}
-
-	#[\Override]
- public static function getLink(float $lat, float $lon, bool $drive = false, array $options = []): ?string
-	{
-		if ($drive) {
-			throw new NotSupportedException('Drive link is not supported.');
-		} else {
-			// @TODO coordinates could be used to search for portal in Ingress API
-			return (string)Ingress::generateNianticLightshipLink(new Coordinates($lat, $lon));
-		}
 	}
 
 	#[\Override]

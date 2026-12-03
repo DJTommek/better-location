@@ -188,7 +188,7 @@ final class IngressIntelServiceTest extends AbstractServiceTestCase
 						50.087451,
 						14.420671,
 						IngressIntelService::TYPE_MAP,
-						'<a href="https://link.ingress.com/portal/0bd94fac5de84105b6eef6e7e1639ad9.12">Staroměstské náměstí 📱</a> <a href="https://intel.ingress.com/intel?pll=50.087451,14.420671">🖥</a> <a href="https://lh3.googleusercontent.com/8fh0CQtf1xyCw4hbv6-IGauvi3eOyHRmzammie2lG6s591lEesKEcVbkcnZk_fWWlCTuYIdxN7EKJyvq4Nmpi5yBSWmm=s10000">🖼</a> <a href="https://lightship.dev/account/geospatial-browser/50.087451,14.420671,12.66,,0bd94fac5de84105b6eef6e7e1639ad9.12">🎦</a>',
+						'<a href="https://link.ingress.com/portal/0bd94fac5de84105b6eef6e7e1639ad9.12">Staroměstské náměstí 📱</a> <a href="https://intel.ingress.com/intel?pll=50.087451,14.420671">🖥</a> <a href="https://lh3.googleusercontent.com/8fh0CQtf1xyCw4hbv6-IGauvi3eOyHRmzammie2lG6s591lEesKEcVbkcnZk_fWWlCTuYIdxN7EKJyvq4Nmpi5yBSWmm=s10000">🖼</a>',
 						[
 							Ingress::BETTER_LOCATION_KEY_PORTAL => '',
 						],
@@ -220,7 +220,7 @@ final class IngressIntelServiceTest extends AbstractServiceTestCase
 						50.087451,
 						14.420671,
 						IngressIntelService::TYPE_PORTAL,
-						'<a href="https://link.ingress.com/portal/0bd94fac5de84105b6eef6e7e1639ad9.12">Staroměstské náměstí 📱</a> <a href="https://intel.ingress.com/intel?pll=50.087451,14.420671">🖥</a> <a href="https://lh3.googleusercontent.com/8fh0CQtf1xyCw4hbv6-IGauvi3eOyHRmzammie2lG6s591lEesKEcVbkcnZk_fWWlCTuYIdxN7EKJyvq4Nmpi5yBSWmm=s10000">🖼</a> <a href="https://lightship.dev/account/geospatial-browser/50.087451,14.420671,12.66,,0bd94fac5de84105b6eef6e7e1639ad9.12">🎦</a>',
+						'<a href="https://link.ingress.com/portal/0bd94fac5de84105b6eef6e7e1639ad9.12">Staroměstské náměstí 📱</a> <a href="https://intel.ingress.com/intel?pll=50.087451,14.420671">🖥</a> <a href="https://lh3.googleusercontent.com/8fh0CQtf1xyCw4hbv6-IGauvi3eOyHRmzammie2lG6s591lEesKEcVbkcnZk_fWWlCTuYIdxN7EKJyvq4Nmpi5yBSWmm=s10000">🖼</a>',
 						[
 							Ingress::BETTER_LOCATION_KEY_PORTAL => '',
 						],

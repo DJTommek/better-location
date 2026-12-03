@@ -82,12 +82,6 @@ final readonly class PortalType implements PortalInterface
 	}
 
 	#[\Override]
-	public function getLightshipLink(): string
-	{
-		return (string)Ingress::generateNianticLightshipLink($this, guid: $this->guid);
-	}
-
-	#[\Override]
 	public function getImageLink(?int $size = null): ?string
 	{
 		$result = $this->imageUrl;

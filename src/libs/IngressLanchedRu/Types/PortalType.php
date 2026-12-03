@@ -24,8 +24,6 @@ class PortalType implements PortalInterface
 	private ?string $intelLink = null;
 	/** Filled on for lazy load */
 	private ?string $primeLink = null;
-	/** Filled on for lazy load */
-	private ?string $lightshipLink = null;
 
 	public static function createFromVariable(\stdClass $variables): self
 	{
@@ -79,15 +77,6 @@ class PortalType implements PortalInterface
 			$this->primeLink = (string)Ingress::generatePrimePortalLink($this->guid);
 		}
 		return $this->primeLink;
-	}
-
-	#[\Override]
-	public function getLightshipLink(): string
-	{
-		if ($this->lightshipLink === null) {
-			$this->lightshipLink = (string)Ingress::generateNianticLightshipLink($this, guid: $this->guid);
-		}
-		return $this->lightshipLink;
 	}
 
 	/**

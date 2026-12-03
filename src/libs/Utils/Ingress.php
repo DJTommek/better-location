@@ -18,7 +18,7 @@ class Ingress
 
 	public static function generatePortalLinkMessage(PortalInterface $portal): string
 	{
-		return sprintf('<a href="%s">%s %s</a> <a href="%s">%s</a> <a href="%s">%s</a> <a href="%s">%s</a>',
+		return sprintf('<a href="%s">%s %s</a> <a href="%s">%s</a> <a href="%s">%s</a>',
 			$portal->getPrimeLink(),
 			htmlspecialchars(self::getPortalName($portal)),
 			Icons::INGRESS_PRIME,
@@ -26,8 +26,6 @@ class Ingress
 			Icons::INGRESS_INTEL,
 			$portal->getImageLink(10_000),
 			Icons::INGRESS_PORTAL_IMAGE,
-			$portal->getLightshipLink(),
-			Icons::INGRESS_SCAN,
 		);
 	}
 
@@ -93,27 +91,6 @@ class Ingress
 		// Older (still supported by parser) format was:
 		// https://link.ingress.com/?link=https%3A%2F%2Fintel.ingress.com%2Fportal%2F3e9f17ce6a824e67a1179961f175fe62.16&apn=com.nianticproject.ingress&isi=576505181&ibi=com.google.ingress&ifl=https%3A%2F%2Fapps.apple.com%2Fapp%2Fingress%2Fid576505181&ofl=https%3A%2F%2Fintel.ingress.com%2Fintel%3Fpll%3D50.11747%2C14.405216
 		return new Url('https://link.ingress.com/portal/' . $guid);
-	}
-
-	public static function generateNianticLightshipLink(
-		\DJTommek\Coordinates\CoordinatesInterface $coordinates,
-		float|null $zoom = null,
-		string|null $meshId = null,
-		string|null $guid = null,
-	): Url {
-		// https://lightship.dev/account/geospatial-browser/50.0830485642698,14.42820958675955,15.69,13102D0F2EDC41BAB400A4D3FD672CEF,6a01961a5fc54df8b7efe45fc1f983f9.16
-
-		$url = new Url('https://lightship.dev/account/geospatial-browser/');
-		$params = [
-			$coordinates->getLat(),
-			$coordinates->getLon(),
-			round($zoom ?? 12.66, 2), // As of 2025-10-23 web is behaving weird by centering to completely different venue when it has more than 2 digits or if zoom is missing
-			$meshId ?? '',
-			$guid ?? '',
-		];
-		$glue = ',';
-		$url->path .= trim(implode($glue, $params), $glue);
-		return $url;
 	}
 
 	/**

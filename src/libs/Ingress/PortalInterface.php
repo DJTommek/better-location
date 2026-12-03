@@ -31,7 +31,4 @@ interface PortalInterface extends CoordinatesInterface
 
 	/** Link to open portal in Ingress Prime application */
 	public function getPrimeLink(): string;
-
-	/** Link to open portal in Niantic Lightship geospatial browser */
-	public function getLightshipLink(): string;
 }
