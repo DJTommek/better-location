@@ -11,11 +11,15 @@ use Tracy\ILogger;
 
 abstract class WGS84AbstractService extends AbstractService
 {
-	private const RE_OPTIONAL_HEMISPHERE = '([-+NSWE])?';
+	private const RE_HEMISPHERE = '[-+NSWE]';
+	private const RE_OPTIONAL_HEMISPHERE = '(' . self::RE_HEMISPHERE . ')?';
+
+	// A sign or hemisphere directly before a number or degree symbol starts the next pair.
+	private const RE_OPTIONAL_TRAILING_HEMISPHERE = '(' . self::RE_HEMISPHERE . '(?![0-9°]))?';
 
 	/**
-	 * Loose version, migh be buggy, eg:
-	 * N52.1111 E12.2222 S53.1111 W13.2222
+	 * A hemisphere with spaces on both sides can still be ambiguous, e.g.
+	 * N 52.1111 E 12.2222 S 53.1111 W 13.2222
 	 */
 	private const RE_BETWEEN_COORDS = '[;.,\\s]{1,3}';
 
@@ -64,7 +68,7 @@ abstract class WGS84AbstractService extends AbstractService
 			self::RE_OPTIONAL_SPACE . self::RE_OPTIONAL_DEGREE_SIGN . self::RE_OPTIONAL_SPACE .
 			static::getReCoords() .
 			self::RE_OPTIONAL_SPACE . self::RE_OPTIONAL_DEGREE_SIGN . self::RE_OPTIONAL_SPACE .
-			self::RE_OPTIONAL_HEMISPHERE;
+			self::RE_OPTIONAL_TRAILING_HEMISPHERE;
 	}
 
 	#[\Override]

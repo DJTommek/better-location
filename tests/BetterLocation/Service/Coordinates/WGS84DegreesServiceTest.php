@@ -358,6 +358,27 @@ TEXT;
 
 	}
 
+	public function testAdjacentCoordinatesInText(): void
+	{
+		$collection = WGS84DegreesService::findInText('50.087451,14.420671 50.087451,-14.420671 -50.087451,14.420671 -50.087451,-14.420671');
+		$this->assertCount(4, $collection);
+		$this->assertSame([50.087451, 14.420671], $collection[0]->getLatLonArray());
+		$this->assertSame([50.087451, -14.420671], $collection[1]->getLatLonArray());
+		$this->assertSame([-50.087451, 14.420671], $collection[2]->getLatLonArray());
+		$this->assertSame([-50.087451, -14.420671], $collection[3]->getLatLonArray());
+
+		$collection = WGS84DegreesService::findInText('N52.1111 E12.2222 S53.1111 W13.2222 -°54.1111, °14.2222');
+		$this->assertCount(3, $collection);
+		$this->assertSame([52.1111, 12.2222], $collection[0]->getLatLonArray());
+		$this->assertSame([-53.1111, -13.2222], $collection[1]->getLatLonArray());
+		$this->assertSame([-54.1111, 14.2222], $collection[2]->getLatLonArray());
+
+		$collection = WGS84DegreesService::findInText('52.1111 N, 12.2222 W 53.1111 S, 13.2222 E');
+		$this->assertCount(2, $collection);
+		$this->assertSame([52.1111, -12.2222], $collection[0]->getLatLonArray());
+		$this->assertSame([-53.1111, 13.2222], $collection[1]->getLatLonArray());
+	}
+
 	public function testDynamicHemispherePositionFirst(): void
 	{
 		$collection = WGS84DegreesService::findInText('GPS: 49.1438181N, 13.5560753E'); // text from cipher solutions on i-quest.cz
